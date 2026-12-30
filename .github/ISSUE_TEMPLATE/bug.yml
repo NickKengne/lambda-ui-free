@@ -1,0 +1,22 @@
+name: Bug
+description: Something looks or behaves wrong
+labels: [bug]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Component, block, page or template
+      placeholder: Date picker
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected
+      description: Steps to see it. A screenshot or a short video helps.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser, React and Tailwind versions

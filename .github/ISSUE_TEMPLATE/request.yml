@@ -1,0 +1,11 @@
+name: Component request
+description: Ask for something the library does not have
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need, and where would you use it?
+      description: Links or screenshots of something close are welcome.
+    validations:
+      required: true

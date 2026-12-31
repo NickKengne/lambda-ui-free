@@ -187,7 +187,7 @@ export function WeekCalendar({ brand = { name: "Cadence Cal", logo: <HugeiconsIc
                 onPointerDown={(e) => start(e, "new", fresh(d, Math.floor(point(e).minutes / 15) * 15, Math.floor(point(e).minutes / 15) * 15 + 15))}
                 onClick={(e) => { if (e.target === e.currentTarget && (e.nativeEvent as PointerEvent).pointerType === "touch") setOpen({ event: fresh(d, Math.floor((e.clientY - e.currentTarget.getBoundingClientRect().top) / HOUR) * 60), isNew: true }); }}
                 className={cn("relative border-l border-border", [0, 6].includes(toDate(d).getDay()) && "bg-muted/40")}
-                style={{ backgroundImage: "linear-gradient(hsl(var(--border)) 1px, transparent 1px)", backgroundSize: `100% ${HOUR}px` }}
+                style={{ backgroundImage: "linear-gradient(var(--color-border, hsl(var(--border))) 1px, transparent 1px)", backgroundSize: `100% ${HOUR}px` }}
               >
                 {columns(shown.filter((e) => e.day === d && e.start !== undefined)).map((p) => box(p.event, p.column, p.of))}
                 {drag && (drag.moved || drag.kind === "new") && drag.event.day === d && box(drag.event, 0, 1, true)}

@@ -4,6 +4,7 @@ import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon, Cancel01Icon, Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { useStill } from "@/components/lambda/use-still";
 import { cn } from "@/lib/utils";
 
 export interface PromoBarProps {
@@ -36,6 +37,7 @@ export function PromoBar({ tag, title, text, code, left, link, storageKey, class
   const [closed, setClosed] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
   const reduced = useReducedMotion();
+  const still = useStill();
   React.useEffect(() => { try { if (storageKey && localStorage.getItem(storageKey)) setClosed(true); } catch { /* storage can be blocked: the bar stays */ } }, [storageKey]);
   const close = () => { setClosed(true); try { if (storageKey) localStorage.setItem(storageKey, "closed"); } catch { /* same */ } };
   const copy = () => { void navigator.clipboard?.writeText(code!).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 1600); };
@@ -72,7 +74,7 @@ export function PromoBar({ tag, title, text, code, left, link, storageKey, class
             <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-4" />
           </button>
           {/* A slow sheen along the bottom edge */}
-          {!reduced && <motion.span aria-hidden className="pointer-events-none absolute bottom-0 left-0 h-px w-1/3 bg-gradient-to-r from-transparent via-foreground/40 to-transparent" animate={{ x: ["-100%", "400%"] }} transition={{ duration: 6, repeat: Infinity, ease: "linear", repeatDelay: 2 }} />}
+          {!still && <motion.span aria-hidden className="pointer-events-none absolute bottom-0 left-0 h-px w-1/3 bg-gradient-to-r from-transparent via-foreground/40 to-transparent" animate={{ x: ["-100%", "400%"] }} transition={{ duration: 6, repeat: Infinity, ease: "linear", repeatDelay: 2 }} />}
           <p className="sr-only" aria-live="polite">{copied ? "Code copied" : ""}</p>
         </motion.aside>
       )}

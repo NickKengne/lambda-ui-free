@@ -243,7 +243,7 @@ export function Relay({ workspace, me, presence, conversations, answers = ["Make
 function highlight(text: string, me: string, q: string) {
   const tag = `@${me.split(" ")[0]}`;
   return text.split(/(@\w+)/g).map((part, i) => {
-    if (part.startsWith("@")) return <span key={i} className={cn("rounded px-0.5 font-medium", part === tag ? "bg-amber-400/25 text-foreground" : "bg-[hsl(var(--chart-1)/0.12)] text-[hsl(var(--chart-1))]")}>{part}</span>;
+    if (part.startsWith("@")) return <span key={i} className={cn("rounded px-0.5 font-medium", part === tag ? "bg-amber-400/25 text-foreground" : "bg-chart-1/[0.12] text-chart-1")}>{part}</span>;
     if (!q) return part;
     return part.split(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi")).map((s, j) => (s.toLowerCase() === q ? <mark key={`${i}-${j}`} className="rounded bg-amber-300/50 text-foreground">{s}</mark> : s));
   });

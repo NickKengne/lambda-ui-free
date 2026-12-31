@@ -67,7 +67,7 @@ export function SpoilerDust({ children, revealed: controlled, onRevealedChange, 
       onClick={(e) => { const b = box.current!.getBoundingClientRect(); if (!revealed) blast.current = { x: e.clientX - b.left, y: e.clientY - b.top, t: performance.now() }; set(!revealed); }}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const b = box.current!.getBoundingClientRect(); if (!revealed) blast.current = { x: b.width / 2, y: b.height / 2, t: performance.now() }; set(!revealed); } }}
       className={cn("relative inline cursor-pointer rounded-[4px] outline-none focus-visible:ring-2 focus-visible:ring-ring/40", className)}>
-      <span className={cn("transition-[opacity,filter] duration-500", revealed ? "opacity-100 blur-0" : "opacity-0 blur-[2px]")} aria-hidden={!revealed}>{children}</span>
+      <span className={cn("transition-[opacity,filter] duration-500", revealed ? "opacity-100 blur-none" : "opacity-0 blur-[2px]")} aria-hidden={!revealed}>{children}</span>
       <canvas ref={canvas} aria-hidden className={cn("pointer-events-none absolute inset-0 size-full", revealed && reduced && "hidden")} />
     </span>
   );

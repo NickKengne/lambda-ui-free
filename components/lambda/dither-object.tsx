@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as THREE from "three";
-import { ThreeStage, dragSpin, type Stage, type StageParts } from "@/components/lambda/three-stage";
+import { ThreeStage, dragSpin, rgbOf, type Stage, type StageParts } from "@/components/lambda/three-stage";
 import { cn } from "@/lib/utils";
 
 export type DitherShape = "knot" | "ring" | "sphere" | "gem" | "capsule" | "steps";
@@ -82,7 +82,7 @@ export function DitherObject({ shape = "knot", geometry, dot = 3, speed = 4, lab
     const drag = dragSpin(root.current!, (dx, dy) => { spin(dy * 0.01, dx * 0.01); redraw(); });
     return {
       theme: (dark) => {
-        const c = getComputedStyle(el).color.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0];
+        const c = rgbOf(getComputedStyle(el).color);
         show.uniforms.uInk.value.setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.LinearSRGBColorSpace);
         show.uniforms.uDark.value = dark ? 1 : 0;
       },

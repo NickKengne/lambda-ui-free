@@ -21,8 +21,8 @@ export function FileIcon({ type, size = 40, shared, className }: FileIconProps) 
   if (type === "folder") {
     return (
       <svg viewBox="0 0 50 40" width={size * 1.25} height={size} aria-hidden className={cn("shrink-0", className)}>
-        <path d="M2 6a4 4 0 0 1 4-4h12l4 4h22a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z" className="fill-[hsl(var(--muted-foreground)/.35)]" />
-        <path d="M2 13a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z" className="fill-[hsl(var(--muted-foreground)/.55)]" />
+        <path d="M2 6a4 4 0 0 1 4-4h12l4 4h22a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z" className="fill-muted-foreground/[.35]" />
+        <path d="M2 13a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z" className="fill-muted-foreground/[.55]" />
         {shared && <g className="fill-background"><circle cx="25" cy="21" r="3.2" /><path d="M18.5 31.5a6.5 6.5 0 0 1 13 0Z" /></g>}
       </svg>
     );

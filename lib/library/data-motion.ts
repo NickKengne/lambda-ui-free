@@ -103,7 +103,7 @@ export function Example() {
       ["radius", "number", "12", "Corner radius of the parent, in pixels. The parent must be relative."],
       ["length", "number", "90", "Length of the light, in pixels."],
       ["duration", "number", "6", "Seconds for one turn."],
-      ["colors", "[string, string]", "[\"transparent\", \"hsl(var(--foreground))\"]", "From the tail to the head."],
+      ["colors", "[string, string]", "transparent to the text color", "From the tail to the head."],
       ["offset", "number", "0", "Seconds before it starts, to use two beams on one card."],
       ["className", "string", "", "Extra classes on the root."],
     ],
@@ -123,7 +123,7 @@ export function Example() {
 }`,
     whenToUse: ["Feature grids on a landing page."],
     props: [
-      ["color", "string", "\"hsl(var(--foreground))\"", "Color of the light."],
+      ["color", "string", "the text color", "Color of the light."],
       ["size", "number", "260", "Radius of the light, in pixels."],
       ["...props", "HTMLAttributes<HTMLDivElement>", "", "Forwarded to the root element."],
     ],
@@ -413,7 +413,7 @@ export function Example() {
     a11y: ["Screen readers get the real text only.", "Reduced motion shows the final state at once."],
   },
   {
-    slug: "typewriter", name: "Typewriter", description: "Types a phrase, waits, erases it and types the next.", dependencies: ["motion"],
+    slug: "typewriter", name: "Typewriter", description: "Types a phrase, waits, erases it and types the next.", dependencies: ["motion"], requires: ["use-still"],
     usage: `import { Typewriter } from "@/components/lambda/typewriter";
 
 export function Example() {

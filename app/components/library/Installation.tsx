@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CopyButton } from "@/components/lambda/copy-button";
+import { THEME_URL } from "@/lib/site";
 import { CodePanel, type CodeFile } from "./CodePanel";
 
 const RUNNERS = { pnpm: "pnpm dlx", npm: "npx", yarn: "yarn dlx", bun: "bunx --bun" };
@@ -41,7 +42,10 @@ export function Installation({ command, dependencies, files }: { command: string
         </div>
       )}
       {mode === "CLI" ? (
-        <p className="text-sm text-neutral-500">Needs a project set up with shadcn/ui.</p>
+        <>
+          <p className="text-sm text-neutral-500">Needs a project set up with shadcn/ui, on Tailwind 3 or 4. It takes your theme colors. For the colors and text sizes of the preview, add our theme once. It replaces the ones you have.</p>
+          <div className="overflow-hidden rounded-xl border border-neutral-200"><Command value={`${RUNNERS[runner]} shadcn@latest add ${THEME_URL}`} /></div>
+        </>
       ) : (
         <>
           <p className="text-sm text-neutral-600">{dependencies.length > 0 ? "2. " : ""}Copy the source into components/lambda.</p>

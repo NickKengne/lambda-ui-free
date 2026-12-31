@@ -5,6 +5,9 @@ import * as SliderPrimitive from "@radix-ui/react-slider";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { cn } from "@/lib/utils";
 
+/** Spread on purpose: in Base UI projects the shadcn CLI rewrites a plain asChild, and these parts are Radix. */
+const slot = { asChild: true } as const;
+
 export interface ElasticSliderProps {
   "aria-label": string;
   defaultValue?: number;
@@ -58,7 +61,7 @@ export function ElasticSlider({ "aria-label": label, defaultValue = 50, onValueC
         className="group relative flex h-6 w-full cursor-grab touch-none select-none items-center active:cursor-grabbing"
       >
         <span ref={track} aria-hidden className="absolute inset-x-0" />
-        <SliderPrimitive.Track asChild>
+        <SliderPrimitive.Track {...slot}>
           <motion.span style={{ width, x: shift, height }} className="relative shrink-0 overflow-hidden rounded-full bg-foreground/10">
             <SliderPrimitive.Range className="absolute h-full bg-foreground" />
           </motion.span>

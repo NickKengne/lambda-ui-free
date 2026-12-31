@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useReducedMotion } from "motion/react";
+import { useStill } from "@/components/lambda/use-still";
 import { cn } from "@/lib/utils";
 
 export interface TypewriterProps {
@@ -20,6 +21,7 @@ export interface TypewriterProps {
 export function Typewriter({ phrases, speed = 55, hold = 1800, loop = true, accent = "currentColor", className }: TypewriterProps) {
   const [{ at, letters, back }, set] = React.useState({ at: 0, letters: 0, back: false });
   const reduced = useReducedMotion();
+  const still = useStill();
   const phrase = phrases[at % phrases.length];
   const over = !loop && at === phrases.length - 1 && letters === phrase.length;
   React.useEffect(() => {
@@ -31,5 +33,5 @@ export function Typewriter({ phrases, speed = 55, hold = 1800, loop = true, acce
     const t = setTimeout(() => set((s) => (back ? (s.letters ? { ...s, letters: s.letters - 1 } : { at: s.at + 1, letters: 0, back: false }) : full ? { ...s, back: true } : { ...s, letters: s.letters + 1 })), pause);
     return () => clearTimeout(t);
   }, [letters, back, at, phrase, speed, hold, over, reduced]);
-  return <span className={cn("whitespace-pre-wrap", className)}><span className="sr-only">{phrases.join(", ")}</span><span aria-hidden>{reduced ? phrase : phrase.slice(0, letters)}<span className={cn("ml-[.06em] inline-block h-[.95em] w-[.07em] min-w-[2px] translate-y-[.12em] rounded-full", (letters === phrase.length || !letters) && "animate-pulse motion-reduce:animate-none")} style={{ background: accent }} /></span></span>;
+  return <span className={cn("whitespace-pre-wrap", className)}><span className="sr-only">{phrases.join(", ")}</span><span aria-hidden>{still ? phrase : phrase.slice(0, letters)}<span className={cn("ml-[.06em] inline-block h-[.95em] w-[.07em] min-w-[2px] translate-y-[.12em] rounded-full", (letters === phrase.length || !letters) && "animate-pulse motion-reduce:animate-none")} style={{ background: accent }} /></span></span>;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { type ComponentType, type ReactNode } from "react";
+import { chartColor } from "@/components/lambda/chart-kit";
 import { Avatar } from "@/components/lambda/avatar";
 import { DarkCta } from "@/components/lambda/dark-cta";
 import { FeatureRows } from "@/components/lambda/feature-rows";
@@ -12,7 +13,7 @@ import { LogoMark } from "@/app/components/layout/LogoComponent";
 import { wait } from "./demo-kit";
 
 const Name = () => <><LogoMark className="size-6" />Lambda</>;
-const C = (n: number) => `hsl(var(--chart-${n}))`;
+const C = (n: number) => chartColor(n - 1);
 
 /* Small pieces of a made-up product, drawn with plain boxes. Each one shows something real, never an icon in a square. */
 const bar = "rounded-full bg-foreground/10";
@@ -25,7 +26,7 @@ function MiniBoard() {
         <div key={t} className="flex flex-col gap-2">
           <p className="flex items-center gap-1.5 text-muted-foreground"><span className="size-1.5 rounded-full" style={{ background: C(i + 1) }} />{t}</p>
           {cols[i].map((c, j) => (
-            <div key={c} className="rounded-lg border border-border bg-background p-2.5 shadow-[0_1px_0_hsl(var(--border))]">
+            <div key={c} className="rounded-lg border border-border bg-background p-2.5 shadow-[0_1px_0_theme(colors.border)]">
               <p className="font-medium">{c}</p>
               <div className="mt-2 flex items-center justify-between"><span className={`h-1.5 w-10 ${bar}`} /><Avatar name={PEOPLE[(i * 2 + j) % PEOPLE.length]} size="xs" /></div>
             </div>

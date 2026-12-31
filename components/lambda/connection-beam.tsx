@@ -38,7 +38,7 @@ export function ConnectionBeam({ container, from, to, curve = 0, reverse, durati
   }, [container, from, to, curve]);
   return (
     <svg aria-hidden className={cn("pointer-events-none absolute inset-0 size-full overflow-visible", className)} fill="none" strokeLinecap="round">
-      <path d={d} stroke="hsl(var(--border))" strokeWidth="1.5" />
+      <path d={d} stroke="var(--color-border, hsl(var(--border)))" strokeWidth="1.5" />
       {d && !reduced && <motion.path d={d} pathLength={1} stroke={color} strokeWidth="2" strokeDasharray="0.22 1.2" initial={{ strokeDashoffset: reverse ? -1 : 0.22 }} animate={{ strokeDashoffset: reverse ? 0.22 : -1 }} transition={{ duration, delay, repeat: Infinity, repeatDelay: 0.5, ease: "easeInOut" }} />}
     </svg>
   );

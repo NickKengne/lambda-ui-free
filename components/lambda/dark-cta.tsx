@@ -28,9 +28,9 @@ export function DarkCta({ title, text, primary, secondary, facts, className }: D
   const reduce = useReducedMotion();
   return (
     <section className={cn("relative w-full overflow-hidden rounded-2xl bg-foreground text-background", className)}>
-      <div aria-hidden className="absolute inset-0 [background-image:radial-gradient(hsl(var(--background)/.16)_1px,transparent_1px)] [background-size:18px_18px]" />
-      <div aria-hidden className="dark-cta-light absolute inset-0 [background-image:radial-gradient(hsl(var(--background)/.75)_1.2px,transparent_1.2px)] [background-size:18px_18px] motion-reduce:hidden" />
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_50%,hsl(var(--foreground))_20%,transparent_75%)]" />
+      <div aria-hidden className="absolute inset-0 [background-image:radial-gradient(theme(colors.background/16%)_1px,transparent_1px)] [background-size:18px_18px]" />
+      <div aria-hidden className="dark-cta-light absolute inset-0 [background-image:radial-gradient(theme(colors.background/75%)_1.2px,transparent_1.2px)] [background-size:18px_18px] motion-reduce:hidden" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_50%,theme(colors.foreground)_20%,transparent_75%)]" />
       <div className="relative flex flex-col items-center px-6 py-16 text-center sm:py-24">
         <motion.h2 initial={reduce ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} className="max-w-[18ch] text-balance font-display text-3xl font-medium leading-tight tracking-[-0.03em] sm:text-5xl">{title}</motion.h2>
         {text && <motion.p initial={reduce ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1, duration: 0.6 }} className="mt-4 max-w-[46ch] text-pretty text-[15px] leading-relaxed text-background/60">{text}</motion.p>}

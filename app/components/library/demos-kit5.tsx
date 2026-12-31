@@ -30,7 +30,7 @@ const logo = (name: string) => <span className="flex items-center gap-2 text-[14
 function FloatingDemo() {
   const scroller = useRef<HTMLDivElement>(null);
   return (
-    <div ref={scroller} className="relative h-[620px] w-full overflow-y-auto rounded-2xl border border-border bg-[radial-gradient(ellipse_at_top,hsl(var(--muted)),transparent_60%)]">
+    <div ref={scroller} className="relative h-[620px] w-full overflow-y-auto rounded-2xl border border-border bg-[radial-gradient(ellipse_at_top,theme(colors.muted),transparent_60%)]">
       <FloatingNavbar scrollRef={scroller} logo={logo("Halcyon Labs")} links={[{ label: "Product", href: "#" }, { label: "Customers", href: "#" }, { label: "Pricing", href: "#" }, { label: "Docs", href: "#" }, { label: "Changelog", href: "#" }]} secondary={{ label: "Sign in", href: "#" }} cta={{ label: "Start free", href: "#" }} />
       <div className="mx-auto max-w-3xl px-6 pb-[900px] pt-24 text-center">
         <p className="font-display text-5xl tracking-tight">Research that writes itself</p>

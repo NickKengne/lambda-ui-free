@@ -4,6 +4,9 @@ import * as React from "react";
 import { Button } from "@/components/lambda/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/lambda/popover";
 
+/** Spread on purpose: in Base UI projects the shadcn CLI rewrites a plain asChild, and these parts are Radix. */
+const slot = { asChild: true } as const;
+
 export interface ConfirmPopoverProps {
   /** The button that asks. */
   children: React.ReactElement;
@@ -42,7 +45,7 @@ export function ConfirmPopover({ children, title, description, confirmLabel = "C
         setState("idle");
       }}
     >
-      <PopoverTrigger asChild>{children}</PopoverTrigger>
+      <PopoverTrigger {...slot}>{children}</PopoverTrigger>
       <PopoverContent
         role="alertdialog"
         aria-labelledby={`${id}-title`}

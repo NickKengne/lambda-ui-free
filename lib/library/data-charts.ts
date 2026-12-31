@@ -25,6 +25,11 @@ export const CHARTS: LibraryItem[] = [
     dependencies: HUGE, usage: "", whenToUse: [], props: [], a11y: [],
   },
   {
+    slug: "use-still", name: "Use still", internal: true,
+    description: "Says when people ask for less motion, without breaking a page made on the server.",
+    dependencies: ["motion"], usage: "", whenToUse: [], props: [], a11y: [],
+  },
+  {
     slug: "line-chart", name: "Line chart",
     description: "One to five trends over time, with a crosshair that reads them all at once.",
     dependencies: [], requires: ["chart-kit"],

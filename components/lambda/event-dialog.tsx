@@ -18,7 +18,7 @@ export const clock = (minutes: number) => {
   const m = minutes % 60;
   return `${h % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "AM" : "PM"}`;
 };
-export const tint = (color: string, share = 16) => `color-mix(in srgb, ${color} ${share}%, hsl(var(--background)))`;
+export const tint = (color: string, share = 16) => `color-mix(in srgb, ${color} ${share}%, var(--color-background, hsl(var(--background))))`;
 export const shift = (e: CalendarEvent, days: number): CalendarEvent => ({ ...e, day: addDays(e.day, days), until: e.until && addDays(e.until, days) });
 
 /** Gives each long event of a week its own line. */

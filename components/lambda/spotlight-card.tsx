@@ -11,7 +11,7 @@ export interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement>
 }
 
 /** Put several in one parent with data-spotlight: they are lit together, borders included. */
-export function SpotlightCard({ color = "hsl(var(--foreground))", size = 260, className, children, ...props }: SpotlightCardProps) {
+export function SpotlightCard({ color = "var(--color-foreground, hsl(var(--foreground)))", size = 260, className, children, ...props }: SpotlightCardProps) {
   const ref = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     const card = ref.current;

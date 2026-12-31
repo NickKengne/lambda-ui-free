@@ -19,7 +19,7 @@ export function TextShimmer({ children, duration = 2, className }: TextShimmerPr
       animate={reduced ? undefined : { backgroundPosition: "0% 0" }}
       transition={{ duration, ease: "linear", repeat: Infinity }}
       className={cn(
-        "inline-block bg-[linear-gradient(100deg,hsl(var(--muted-foreground))_40%,hsl(var(--foreground))_50%,hsl(var(--muted-foreground))_60%)] bg-[length:250%_100%] bg-clip-text text-[13px] text-transparent",
+        "inline-block bg-[linear-gradient(100deg,theme(colors.muted.foreground)_40%,theme(colors.foreground)_50%,theme(colors.muted.foreground)_60%)] bg-[length:250%_100%] bg-clip-text text-[13px] text-transparent",
         className
       )}
     >

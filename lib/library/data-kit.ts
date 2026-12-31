@@ -107,7 +107,7 @@ export const KIT4: LibraryItem[] = [
 ];
 
 export const KIT5: LibraryItem[] = [
-  item("promo-bar", "Promo bar", "A thin bar above a site's navbar for a launch or an offer: a tag, a sentence, a code to copy, how many are left and a link. Closing it is remembered.", [],
+  item("promo-bar", "Promo bar", "A thin bar above a site's navbar for a launch or an offer: a tag, a sentence, a code to copy, how many are left and a link. Closing it is remembered.", ["use-still"],
     `import { PromoBar } from "@/components/lambda/promo-bar";
 
 <PromoBar tag="v2" title="Version 2 is here." text="A launch gift with" code="LAUNCH50" link={{ label: "See pricing", href: "/pricing" }} storageKey="promo-v2" />`,
@@ -121,7 +121,7 @@ export const KIT5: LibraryItem[] = [
     ["File lists, uploads, attachments and drives."],
     [["type", "\"folder\" | \"doc\" | \"pdf\" | \"image\" | \"video\" | \"sheet\" | \"slides\" | \"audio\" | \"code\" | \"archive\"", "required", ""], ["size", "number", "40", "Height in pixels."], ["shared", "boolean", "false", "A person mark on a folder."]],
     ["Decorative: put the file name next to it."], []),
-  item("storage-meter", "Storage meter", "How full a plan is, split by kind of file in one bar. Hover a part to read its size. It warns past 80% and 95%.", ["animated-counter"],
+  item("storage-meter", "Storage meter", "How full a plan is, split by kind of file in one bar. Hover a part to read its size. It warns past 80% and 95%.", ["animated-counter", "chart-kit"],
     `import { StorageMeter } from "@/components/lambda/storage-meter";
 
 <StorageMeter quota={100e9} parts={[{ id: "video", label: "Videos", bytes: 38e9 }]} />`,

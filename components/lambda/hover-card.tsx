@@ -4,6 +4,9 @@ import * as React from "react";
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
 import { cn } from "@/lib/utils";
 
+/** Spread on purpose: in Base UI projects the shadcn CLI rewrites a plain asChild, and these parts are Radix. */
+const slot = { asChild: true } as const;
+
 export interface HoverCardProps {
   /** A link. The card is only a preview of where it goes. */
   children: React.ReactElement;
@@ -17,7 +20,7 @@ export interface HoverCardProps {
 export function HoverCard({ children, content, side = "bottom", delay = 300, className }: HoverCardProps) {
   return (
     <HoverCardPrimitive.Root openDelay={delay} closeDelay={120}>
-      <HoverCardPrimitive.Trigger asChild>{children}</HoverCardPrimitive.Trigger>
+      <HoverCardPrimitive.Trigger {...slot}>{children}</HoverCardPrimitive.Trigger>
       <HoverCardPrimitive.Portal>
         <HoverCardPrimitive.Content
           side={side}

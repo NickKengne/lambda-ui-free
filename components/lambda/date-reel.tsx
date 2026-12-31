@@ -45,7 +45,9 @@ function Reel({ items, index, onIndex, label }: { items: string[]; index: number
 }
 
 /** A date picked on three reels, month, day and year, that scroll and snap like a wheel. Arrow keys move each reel and the day clamps to the month. */
-export function DateReel({ value, onChange, years = [new Date().getFullYear() - 5, new Date().getFullYear() + 5], locale = "en-US", className }: DateReelProps) {
+export function DateReel({ value, onChange, years: given, locale = "en-US", className }: DateReelProps) {
+  const [middle] = React.useState(() => value.getFullYear());
+  const years = given ?? [middle - 5, middle + 5];
   const months = React.useMemo(() => Array.from({ length: 12 }, (_, m) => new Date(2000, m, 1).toLocaleDateString(locale, { month: "long" })), [locale]);
   const y = value.getFullYear(), m = value.getMonth(), d = value.getDate();
   const daysIn = new Date(y, m + 1, 0).getDate();

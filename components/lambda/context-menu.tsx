@@ -16,7 +16,8 @@ export interface ContextMenuProps {
 export function ContextMenu({ items, children, asChild, className }: ContextMenuProps) {
   return (
     <Menu.Root>
-      <Menu.Trigger asChild={asChild} tabIndex={asChild ? undefined : 0} className={asChild ? undefined : cn("outline-none focus-visible:ring-2 focus-visible:ring-ring/40", className)}>
+      {/* Spread on purpose: in Base UI projects the shadcn CLI removes a plain asChild */}
+      <Menu.Trigger {...{ asChild }} tabIndex={asChild ? undefined : 0} className={asChild ? undefined : cn("outline-none focus-visible:ring-2 focus-visible:ring-ring/40", className)}>
         {children}
       </Menu.Trigger>
       <Menu.Portal>

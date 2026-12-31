@@ -3,6 +3,9 @@
 import * as React from "react";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 
+/** Spread on purpose: in Base UI projects the shadcn CLI rewrites a plain asChild, and these parts are Radix. */
+const slot = { asChild: true } as const;
+
 export interface TooltipProps {
   content: React.ReactNode;
   shortcut?: string;
@@ -17,7 +20,7 @@ export function Tooltip({ content, shortcut, side = "top", delay = 250, children
   return (
     <TooltipPrimitive.Provider delayDuration={delay}>
       <TooltipPrimitive.Root>
-        <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
+        <TooltipPrimitive.Trigger {...slot}>{children}</TooltipPrimitive.Trigger>
         <TooltipPrimitive.Portal>
           <TooltipPrimitive.Content
             side={side}

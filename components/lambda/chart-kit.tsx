@@ -12,6 +12,22 @@ import { cn } from "@/lib/utils";
  */
 export const SERIES = ["text-chart-1", "text-chart-2", "text-chart-3", "text-chart-4", "text-chart-5"];
 
+/**
+ * The same colors where a class cannot go: SVG attributes, inline styles, gradients. Tailwind 4 keeps a whole color in
+ * --color-chart-1, Tailwind 3 keeps the numbers for hsl() in --chart-1. They are written out because Tailwind 4 only
+ * defines the variables it can read in the source.
+ */
+const COLORS = [
+  "var(--color-chart-1, hsl(var(--chart-1)))",
+  "var(--color-chart-2, hsl(var(--chart-2)))",
+  "var(--color-chart-3, hsl(var(--chart-3)))",
+  "var(--color-chart-4, hsl(var(--chart-4)))",
+  "var(--color-chart-5, hsl(var(--chart-5)))",
+];
+
+/** Color of a series by position, from 0. It starts over after five. */
+export const chartColor = (index: number) => COLORS[index % COLORS.length];
+
 export const AXIS = "fill-muted-foreground text-[11px] tabular-nums";
 
 export const compact = (value: number) =>

@@ -18,7 +18,7 @@ export interface BorderBeamProps {
   className?: string;
 }
 
-export function BorderBeam({ radius = 12, length = 90, duration = 6, colors = ["transparent", "hsl(var(--foreground))"], offset = 0, className }: BorderBeamProps) {
+export function BorderBeam({ radius = 12, length = 90, duration = 6, colors = ["transparent", "var(--color-foreground, hsl(var(--foreground)))"], offset = 0, className }: BorderBeamProps) {
   const reduced = useReducedMotion();
   return (
     // The outer box keeps the light from widening the page

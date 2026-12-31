@@ -253,6 +253,26 @@ export function drawTexture(w: number, h: number, draw: (ctx: CanvasRenderingCon
 /** The font family an element really uses, for canvas text. */
 export const fontOf = (el: Element) => getComputedStyle(el).fontFamily || "sans-serif";
 
+/** Red, green and blue of any CSS color, from 0 to 255. Themes write colors in many ways, oklch() too, and a canvas reads them all. */
+export function rgbOf(color: string) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 1;
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 1, 1);
+  return Array.from(ctx.getImageData(0, 0, 1, 1).data.slice(0, 3));
+}
+
+/** A color written with theme variables, as Three.js reads it. The element says which theme it sits in. */
+export function themeColor(el: Element, value: string) {
+  const probe = document.createElement("span");
+  probe.style.color = value;
+  el.append(probe);
+  const color = rgbOf(getComputedStyle(probe).color);
+  probe.remove();
+  return `rgb(${color.join(", ")})`;
+}
+
 /** Loads a picture. Pictures from another site need CORS headers. */
 export function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { AnimatedCounter } from "@/components/lambda/animated-counter";
+import { chartColor } from "@/components/lambda/chart-kit";
 import { cn } from "@/lib/utils";
 
 export interface StoragePart { id: string; label: string; /** Bytes. */ bytes: number }
@@ -40,14 +41,14 @@ export function StorageMeter({ parts, quota, compact, action, className }: Stora
         {sorted.map((p, i) => (
           <motion.span key={p.id} onPointerEnter={() => setHover(p.id)} onPointerLeave={() => setHover(null)}
             initial={reduced ? false : { width: 0 }} animate={{ width: `${(p.bytes / quota) * 100}%`, opacity: hover && hover !== p.id ? 0.35 : 1 }} transition={{ duration: reduced ? 0 : 0.7, delay: reduced ? 0 : i * 0.05, ease: [0.2, 0.8, 0.2, 1] }}
-            className="h-full first:rounded-l-full" style={{ background: share > 0.95 ? "hsl(0 72% 51%)" : share > 0.8 && i === 0 ? "hsl(38 92% 50%)" : `hsl(var(--chart-${(i % 5) + 1}))` }} />
+            className="h-full first:rounded-l-full" style={{ background: share > 0.95 ? "hsl(0 72% 51%)" : share > 0.8 && i === 0 ? "hsl(38 92% 50%)" : chartColor(i) }} />
         ))}
       </div>
       {!compact && (
         <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5">
           {sorted.map((p, i) => (
             <li key={p.id} onPointerEnter={() => setHover(p.id)} onPointerLeave={() => setHover(null)} className={cn("flex items-center gap-2 text-xs transition-opacity", hover && hover !== p.id && "opacity-45")}>
-              <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: `hsl(var(--chart-${(i % 5) + 1}))` }} />
+              <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: chartColor(i) }} />
               <span className="flex-1 truncate">{p.label}</span>
               <span className="tabular-nums text-muted-foreground">{formatBytes(p.bytes)}</span>
             </li>

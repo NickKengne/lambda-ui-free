@@ -73,8 +73,8 @@ export function Ridgeline({ title, datasets, domain, ticks, format = (v) => Stri
             return (
               <g key={k} onPointerEnter={() => setOn(k)} className="transition-opacity duration-200" opacity={dim ? 0.25 : 1} style={{ transform: lit === k ? "translateY(-4px)" : undefined, transition: "transform .25s cubic-bezier(.22,1,.36,1), opacity .2s" }}>
                 <polygon points={`${LEFT},${base} ${pts.join(" ")} ${LEFT + plot},${base}`} className="fill-background" />
-                <polygon points={`${LEFT},${base} ${pts.join(" ")} ${LEFT + plot},${base}`} className="fill-[hsl(var(--chart-1))]" fillOpacity={lit === k ? 0.45 : 0.22} />
-                <polyline points={pts.join(" ")} fill="none" className="stroke-[hsl(var(--chart-1))]" strokeWidth={lit === k ? 1.75 : 1.25} />
+                <polygon points={`${LEFT},${base} ${pts.join(" ")} ${LEFT + plot},${base}`} className="fill-chart-1" fillOpacity={lit === k ? 0.45 : 0.22} />
+                <polyline points={pts.join(" ")} fill="none" className="stroke-chart-1" strokeWidth={lit === k ? 1.75 : 1.25} />
                 {lit === k && <>
                   <rect x={x(stats[k].q1)} y={base - 3} width={Math.max(1, x(stats[k].q3) - x(stats[k].q1))} height={3} rx={1.5} className="fill-foreground/60" />
                   <line x1={x(stats[k].median)} x2={x(stats[k].median)} y1={base - 10} y2={base} className="stroke-foreground" strokeWidth={2} />

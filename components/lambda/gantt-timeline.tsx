@@ -174,9 +174,9 @@ export function GanttTimeline({ title, brand = { name: "Northwind", logo: <span 
                       onPointerUp={() => { if (drag?.id === t.id) set(t, start, end); setDrag(null); }}
                       onPointerCancel={() => setDrag(null)}
                       className={cn("group absolute top-1.5 h-[26px] cursor-grab touch-pan-y rounded-md active:cursor-grabbing", early && "ring-1 ring-red-500", ring)}
-                      style={{ left: x(start), width: wide, background: `color-mix(in srgb, ${r.color} 26%, hsl(var(--background)))` }}
+                      style={{ left: x(start), width: wide, background: `color-mix(in srgb, ${r.color} 26%, var(--color-background, hsl(var(--background))))` }}
                     >
-                      <span aria-hidden className="absolute inset-y-0 left-0 rounded-md" style={{ width: `${t.progress ?? 0}%`, background: `color-mix(in srgb, ${r.color} 46%, hsl(var(--background)))` }} />
+                      <span aria-hidden className="absolute inset-y-0 left-0 rounded-md" style={{ width: `${t.progress ?? 0}%`, background: `color-mix(in srgb, ${r.color} 46%, var(--color-background, hsl(var(--background))))` }} />
                       <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 flex items-center whitespace-nowrap text-xs", outside ? "left-full pl-2 text-muted-foreground" : "inset-x-0 px-2.5 text-foreground")}>{drag?.id === t.id ? `${write(start)} to ${write(end)}` : t.title}</span>
                       {(["start", "end"] as const).map((part) => <span key={part} data-part={part} aria-hidden className={cn("absolute inset-y-0 w-2 cursor-ew-resize after:absolute after:inset-y-1.5 after:left-[3px] after:w-0.5 after:rounded-full after:bg-foreground/50 after:opacity-0 group-hover:after:opacity-100", part === "start" ? "left-0" : "right-0")} />)}
                     </button>

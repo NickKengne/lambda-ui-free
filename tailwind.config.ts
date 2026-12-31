@@ -1,5 +1,6 @@
 import animate from "tailwindcss-animate";
 import type { Config } from "tailwindcss";
+import { TYPE_SCALE } from "./lib/type-scale";
 
 const config: Config = {
     darkMode: ["class"],
@@ -18,19 +19,7 @@ const config: Config = {
   		letterSpacing: {
   			display: '-0.045em',
   		},
-  		fontSize: {
-  			xs: ['0.75rem', { lineHeight: '1.4' }],
-  			sm: ['0.8125rem', { lineHeight: '1.5' }],
-  			base: ['0.9375rem', { lineHeight: '1.55' }],
-  			lg: ['1.0625rem', { lineHeight: '1.55' }],
-  			xl: ['1.25rem', { lineHeight: '1.4' }],
-  			'2xl': ['1.375rem', { lineHeight: '1.3' }],
-  			'3xl': ['1.75rem', { lineHeight: '1.15' }],
-  			'4xl': ['2.5rem', { lineHeight: '1.1' }],
-  			'5xl': ['3rem', { lineHeight: '1.08' }],
-  			'6xl': ['4.25rem', { lineHeight: '1.065' }],
-  			'7xl': ['4.5rem', { lineHeight: '1.065' }],
-  		},
+  		fontSize: TYPE_SCALE,
   		colors: {
   			ink: 'rgb(var(--ink) / <alpha-value>)',
   			coal: '#262931',

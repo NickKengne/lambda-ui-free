@@ -7,6 +7,9 @@ import { Button, type ButtonProps } from "@/components/lambda/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/lambda/dropdown-menu";
 import { cn } from "@/lib/utils";
 
+/** Spread on purpose: in Base UI projects the shadcn CLI rewrites a plain asChild, and these parts are Radix. */
+const slot = { asChild: true } as const;
+
 export interface SplitButtonProps extends Omit<ButtonProps, "size"> {
   actions: { label: string; icon?: React.ReactNode; onSelect?: () => void }[];
   /** Accessible name of the arrow button. */
@@ -20,7 +23,7 @@ export function SplitButton({ actions, menuLabel = "More actions", variant = "se
         {children}
       </Button>
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
+        <DropdownMenuTrigger {...slot}>
           <Button
             variant={variant}
             size="icon"

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ComponentType } from "react";
 import { Avatar } from "@/components/lambda/avatar";
+import { CoverFlow } from "@/components/lambda/cover-flow";
 import { DotMatrixLoader, type DotPattern } from "@/components/lambda/dot-matrix-loader";
 import { OnboardingSurvey } from "@/components/lambda/onboarding-survey";
 import { SpoilerDust } from "@/components/lambda/spoiler-dust";
@@ -24,7 +25,26 @@ function LoaderDemo() {
   );
 }
 
+const g = (a: string, b: string, c: string) => `radial-gradient(circle at 30% 25%, ${a}, transparent 60%), radial-gradient(circle at 80% 80%, ${b}, transparent 55%), ${c}`;
+
+const COVERS = [
+  { id: "1", title: "Lago di Sorapis", subtitle: "Dolomites, Italy", surface: g("#9fd8e0", "#2b6f7a", "#1c3b40") },
+  { id: "2", title: "Seceda ridge", subtitle: "Val Gardena, Italy", surface: g("#f6d58e", "#6e8b3d", "#2c3b22") },
+  { id: "3", title: "Lago Limides", subtitle: "Cortina d'Ampezzo, Italy", surface: g("#ffcfa8", "#8c6bb1", "#2d2440") },
+  { id: "4", title: "Tre Cime loop", subtitle: "Sexten Dolomites, Italy", surface: g("#e8e2d0", "#8a8f99", "#30343b") },
+  { id: "5", title: "Lago di Braies", subtitle: "Prags, Italy", surface: g("#b5e3c9", "#2f7d6b", "#14302a") },
+  { id: "6", title: "Cadini di Misurina", subtitle: "Auronzo, Italy", surface: g("#ffd6d6", "#c0605e", "#3a1f22") },
+  { id: "7", title: "Alpe di Siusi", subtitle: "South Tyrol, Italy", surface: g("#fff1b8", "#8fbf5a", "#2a3a1c") },
+];
+const HIKES = [["4.1 mi", "1,050 ft", "Morning"], ["3.4 mi", "1,400 ft", "Afternoon"], ["2.6 mi", "750 ft", "Sunset"], ["6.0 mi", "1,320 ft", "Morning"], ["2.2 mi", "90 ft", "Sunrise"], ["3.6 mi", "980 ft", "Sunset"], ["5.2 mi", "640 ft", "Afternoon"]];
+
+function CoverDemo() {
+  const [i, setI] = useState(2);
+  return <CoverFlow items={COVERS} index={i} onIndexChange={setI}><dl className="mt-3 flex justify-center gap-8 text-[12px]">{["Round trip", "Elevation", "Best light"].map((l, k) => <div key={l}><dt className="text-muted-foreground">{l}</dt><dd className="font-medium tabular-nums">{HIKES[i][k]}</dd></div>)}</dl></CoverFlow>;
+}
+
 const DEMOS: Record<string, ComponentType> = {
+  "cover-flow": CoverDemo,
   "spoiler-dust": function SpoilerDemo() {
     return (
       <div className="w-full max-w-sm rounded-2xl border border-border bg-background p-4">

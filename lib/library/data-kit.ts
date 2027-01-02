@@ -90,6 +90,13 @@ export const KIT4: LibraryItem[] = [
     ["Spoilers, surprises and sensitive values in chat and reviews.", "For a reward reveal, use Scratch card."],
     [["children", "ReactNode", "required", ""], ["revealed / onRevealedChange", "boolean", "uncontrolled", ""], ["label", "string", "\"Hidden content, press to reveal\"", "What screen readers hear."]],
     ["A toggle button; the hidden content is not read until revealed.", "Still dust with reduced motion."], []),
+  item("cover-flow", "Cover flow", "A depth rail of covers you can drag and throw, scroll sideways on a trackpad, or step with the arrow keys, with the front cover's details underneath.", [],
+    `import { CoverFlow } from "@/components/lambda/cover-flow";
+
+<CoverFlow items={places} index={i} onIndexChange={setI}><Details place={places[i]} /></CoverFlow>`,
+    ["Six to twelve images looked at one at a time: albums, places, collections.", "For content cards, use Carousel."],
+    [["items", "CoverItem[]", "required", "Title, subtitle, image or background."], ["index / onIndexChange", "number", "required", ""], ["children", "ReactNode", "", "Details for the front cover."]],
+    ["Arrow keys, Home and End move it.", "The front title is announced."]),
   item("dot-matrix-loader", "Dot matrix loader", "A 5 by 5 dot grid that plays a pattern while it waits, fills in as progress arrives, and resolves into a check or a cross drawn in dots.", [],
     `import { DotMatrixLoader } from "@/components/lambda/dot-matrix-loader";
 

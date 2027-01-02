@@ -14,7 +14,7 @@ const BUNDLES: [Bundle, string[]][] = [
   [dynamic(() => import("./demos-rest")), [
     "button-group", "floating-button-group", "expanding-button-group", "action-swap", "icon-morph", "confirm-morph", "theme-switcher", "user-menu",
     "expanding-search", "form-field", "money-input", "phone-input", "billing-toggle", "rating", "elastic-slider", "range-histogram", "time-picker",
-    "file-dropzone", "table-of-contents", "scroll-area", "expandable-text", "bottom-sheet", "hover-card", "confirm-popover", "announcement-bar",
+    "file-dropzone", "mega-menu", "table-of-contents", "scroll-area", "expandable-text", "bottom-sheet", "hover-card", "confirm-popover", "announcement-bar",
     "cookie-consent", "undo-toast", "countdown", "onboarding-checklist", "presence-stack", "card", "metric-ticker", "image-compare", "carousel",
   ]],
   [dynamic(() => import("./demos-ai")), [
@@ -61,10 +61,17 @@ const BUNDLES: [Bundle, string[]][] = [
     "date-reel",
   ]],
   [dynamic(() => import("./demos-kit4")), [
-    "spoiler-dust", "dot-matrix-loader", "onboarding-survey",
+    "spoiler-dust", "cover-flow", "dot-matrix-loader", "onboarding-survey",
   ]],
   [dynamic(() => import("./demos-kit5")), [
     "promo-bar", "file-icon", "storage-meter", "floating-navbar", "docs-navbar", "docs-sidebar", "peek-sidebar",
+  ]],
+  [dynamic(() => import("./demos-navbars")), [
+    "assistant-navbar", "editor-navbar", "player-navbar", "streaming-navbar", "travel-navbar", "bank-navbar",
+    "market-navbar", "social-navbar", "delivery-navbar", "course-navbar", "news-navbar", "calendar-navbar",
+  ]],
+  [dynamic(() => import("./demos-landings")), [
+    "tracker-landing", "music-landing",
   ]],
   [dynamic(() => import("./demos-three")), [
     "image-ripple", "dither-object",

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { useTheme } from "next-themes";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
-import { ArrowDown01Icon, Calendar03Icon, Cancel01Icon, Comment01Icon, CreditCardIcon, Delete02Icon, Image01Icon, Link01Icon, Menu01Icon, Moon02Icon, MoreHorizontalIcon, PauseIcon, PencilEdit02Icon, PlayIcon, Settings01Icon, Sun03Icon, TextIcon, UserIcon, ViewIcon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon, Calendar03Icon, Cancel01Icon, Comment01Icon, CreditCardIcon, Delete02Icon, Image01Icon, Link01Icon, Menu01Icon, Moon02Icon, MoreHorizontalIcon, PauseIcon, PencilEdit02Icon, PlayIcon, Settings01Icon, Sun03Icon, TextIcon, UserIcon, ViewIcon, SmartPhone01Icon, Layers01Icon, InboxIcon, Rocket01Icon, BookOpen01Icon, FlashIcon } from "@hugeicons/core-free-icons";
 import { ActionSwap } from "@/components/lambda/action-swap";
 import { AnimatedCounter } from "@/components/lambda/animated-counter";
 import { AnnouncementBar } from "@/components/lambda/announcement-bar";
@@ -30,6 +30,7 @@ import { HoverCard } from "@/components/lambda/hover-card";
 import { IconMorph } from "@/components/lambda/icon-morph";
 import { ImageCompare } from "@/components/lambda/image-compare";
 import { fieldClass } from "@/components/lambda/input";
+import { MegaMenu } from "@/components/lambda/mega-menu";
 import { MetricTicker } from "@/components/lambda/metric-ticker";
 import { MoneyInput } from "@/components/lambda/money-input";
 import { OnboardingChecklist } from "@/components/lambda/onboarding-checklist";
@@ -322,6 +323,25 @@ const DEMOS: Record<string, ComponentType> = {
     </div>
   ),
   "file-dropzone": () => <FileDropzone label="Add screenshots" accept="image/*" maxSize={5e6} upload={fakeUpload} className="max-w-sm" />,
+  "mega-menu": () => (
+    <div className="flex w-full max-w-lg justify-start self-start pb-56">
+      <MegaMenu
+        items={[
+          { label: "Product", links: [
+            { label: "Templates", href: "#", description: "Full apps, ready to rename.", icon: <Icon icon={SmartPhone01Icon} /> },
+            { label: "Screens", href: "#", description: "One screen at a time.", icon: <Icon icon={Layers01Icon} /> },
+            { label: "Inbox", href: "#", description: "Feedback from every store.", icon: <Icon icon={InboxIcon} /> },
+            { label: "Releases", href: "#", description: "Ship to a few people first.", icon: <Icon icon={Rocket01Icon} /> },
+          ] },
+          { label: "Resources", links: [
+            { label: "Guides", href: "#", description: "From install to the store.", icon: <Icon icon={BookOpen01Icon} /> },
+            { label: "Changelog", href: "#", description: "What changed this month.", icon: <Icon icon={FlashIcon} /> },
+          ] },
+          { label: "Pricing", href: "#" },
+        ]}
+      />
+    </div>
+  ),
   "table-of-contents": ContentsDemo,
   "scroll-area": () => (
     <ScrollArea aria-label="Invoices" className="h-52 w-full max-w-xs rounded-[10px] border border-border bg-background">

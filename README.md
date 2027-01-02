@@ -4,7 +4,7 @@
 
 # Lambda UI
 
-**137 components, 88 blocks, 16 pages and 3 full app templates for React. Free, with their source.**
+**139 components, 100 blocks, 18 pages and 3 full app templates for React. Free, with their source.**
 
 [Browse the library](https://lambdaui.shiplog-app.com/components) · [Templates](https://lambdaui.shiplog-app.com/templates) · [Request a component](https://github.com/NickKengne/lambda-ui-free/issues/new?template=request.yml)
 
@@ -47,8 +47,8 @@ Swap `button` for any other name. The components an item relies on, and its npm 
 ## What is inside
 
 - **Components**: buttons, inputs, selects, pickers, overlays, charts, tables, text effects, 3D
-- **Blocks**: sidebars, auth, settings, billing, analytics, AI chat and agents, pricing, marketing sections
-- **Pages**: dashboards, calendars, inbox, CRM, store, docs
+- **Blocks**: navbars, sidebars, auth, settings, billing, analytics, AI chat and agents, pricing, marketing sections
+- **Pages**: landing pages, dashboards, calendars, inbox, CRM, store, docs
 - **Templates**: Cadence, Relay and Harbor
 
 Built with TypeScript, Tailwind CSS 3, Radix UI, Motion and Hugeicons. Light and dark themes.

@@ -2,9 +2,11 @@ import { AI } from "./data-ai";
 import { BLOCKS } from "./data-blocks";
 import { CHARTS } from "./data-charts";
 import { ARC } from "./data-arc";
+import { LANDINGS } from "./data-landings";
 import { MARKETING } from "./data-marketing";
 import { MOTION } from "./data-motion";
 import { MORE } from "./data-more";
+import { NAVBARS } from "./data-navbars";
 import { PAGES } from "./data-pages";
 import { REST } from "./data-rest";
 import { STUDIO } from "./data-studio";
@@ -442,7 +444,7 @@ export function Archive() {
   },
 ];
 
-export const LIBRARY: LibraryItem[] = [...CORE, ...MORE, ...CHARTS, ...TABLES, ...REST, ...AI, ...BLOCKS, ...MOTION, ...ARC, ...MARKETING, ...STUDIO, ...PAGES, ...TEMPLATES, ...KIT, ...KIT2, ...KIT3, ...KIT4, ...KIT5, ...THREE_D];
+export const LIBRARY: LibraryItem[] = [...CORE, ...MORE, ...CHARTS, ...TABLES, ...REST, ...AI, ...BLOCKS, ...MOTION, ...ARC, ...MARKETING, ...STUDIO, ...PAGES, ...TEMPLATES, ...KIT, ...KIT2, ...KIT3, ...KIT4, ...KIT5, ...NAVBARS, ...LANDINGS, ...THREE_D];
 
 export const getItem = (slug: string) => LIBRARY.find((item) => item.slug === slug);
 

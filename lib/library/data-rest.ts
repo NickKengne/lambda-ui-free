@@ -146,6 +146,13 @@ export const REST: LibraryItem[] = [
     a11y: ["A real file input: Tab, then Space or Enter.", "Errors and progress are announced."],
   },
   {
+    slug: "mega-menu", name: "Mega menu", description: "Navigation whose panel slides from one section to the next.", dependencies: [R("navigation-menu"), ...HUGE],
+    usage: use("mega-menu", "MegaMenu", `<MegaMenu\n  items={[\n    { label: "Product", links: [{ label: "Inbox", href: "/inbox", description: "Everything in one place." }] },\n    { label: "Pricing", href: "/pricing" },\n  ]}\n/>`),
+    whenToUse: ["Marketing sites with many pages.", "On phones, show the same links in a Drawer."],
+    props: [["items", "({ label, links } | { label, href })[]", "required", "A panel, or a plain link."], CLASS],
+    a11y: ["Opens with hover, click or the keyboard.", "Escape closes the panel."],
+  },
+  {
     slug: "table-of-contents", name: "Table of contents", description: "Follows the reader and marks the current section.", dependencies: [], requires: ["sliding-highlight"],
     usage: use("table-of-contents", "TableOfContents", `<TableOfContents\n  items={[\n    { id: "install", label: "Install" },\n    { id: "usage", label: "Usage" },\n  ]}\n/>`),
     whenToUse: ["Docs, long articles, legal pages."],
